@@ -93,6 +93,9 @@ spec:
         {{ if .Values.openunison.enable_token_lifecyle_log }}
         logTokenLifeCycle: "{{ .Values.openunison.enable_token_lifecyle_log }}"
         {{ end }}
+        clientCredentialGrantImplementations:
+        - urn:ietf:params:oauth:client-assertion-type:jwt-bearer=com.tremolosecurity.idp.providers.oidc.clientcredentialgrants.JwtBearerClientCredential
+        
       mappings:
         strict: true
         map:
