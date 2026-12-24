@@ -2395,6 +2395,12 @@ spec:
                                 type: string
                               tls_secret_name:
                                 type: string
+                              tls_object_type:
+                                type: string
+                                enum:
+                                - secret
+                                - configmap
+                                default: secret
                               import_into_ks:
                                 type: string
                                 enum:

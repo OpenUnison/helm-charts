@@ -122,10 +122,11 @@ spec:
         - name: {{ $keyconfig.name }}
           import_into_ks: {{ $keyconfig.import_into_ks }}
           tls_secret_name: {{ $keyconfig.tls_secret_name }}{{ $root.Values.openunison.secret_ext }}
+          tls_object_type: {{ $keyconfig.tls_object_type | default "secret" }}
           {{ if $keyconfig.create_data }}
           create_data:
-            ca_cert: {{$keyconfig.create_data.ca_cert}}
-            key_size: {{$keyconfig.create_data.key_size}}
+            ca_cert: {{$keyconfig.create_data.ca_cert | default false }}
+            key_size: {{$keyconfig.create_data.key_size | default 2048 }}
             server_name: {{$keyconfig.create_data.server_name}}
             sign_by_k8s_ca: false
             {{ if $keyconfig.create_data.subject_alternative_names }}
@@ -145,8 +146,8 @@ spec:
             {{ if $keyconfig.create_data.secret_info }}
             secret_info:
               type_of_secret: {{ $keyconfig.create_data.secret_info.type_of_secret | default "kubernetes.io/tls" }}
-              cert_name: {{ $keyconfig.create_data.secret_info.type_of_secret.cert_name | default "tls.crt" }}
-              key_name: {{ $keyconfig.create_data.secret_info.type_of_secret.key_name | default "tls.key" }}
+              cert_name: {{ $keyconfig.create_data.secret_info.cert_name | default "tls.crt" }}
+              key_name: {{ $keyconfig.create_data.secret_info.key_name | default "tls.key" }}
             {{ end }}
             {{ if $keyconfig.create_data.patch_info }}
             patch_info:

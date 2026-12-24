@@ -50,6 +50,10 @@ spec:
         {{ if .Values.cluster.limitGroups }}
         updateClaimsClassName: com.tremolosecurity.oidc.k8s.AddClusterGroupsToClaims
         {{ end }}
+        scopes:
+        - openid
+        - profile
+        - email
       mappings:
         strict: true
         map:

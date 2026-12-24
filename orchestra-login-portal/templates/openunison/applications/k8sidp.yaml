@@ -95,7 +95,13 @@ spec:
         {{ end }}
         clientCredentialGrantImplementations:
         - urn:ietf:params:oauth:client-assertion-type:jwt-bearer=com.tremolosecurity.idp.providers.oidc.clientcredentialgrants.JwtBearerClientCredential
-        
+        scopes:
+        - openid
+        - profile
+        - email
+        {{ range .Values.openunison.scopes }}
+        - "{{ . }}"
+        {{ end }}
       mappings:
         strict: true
         map:

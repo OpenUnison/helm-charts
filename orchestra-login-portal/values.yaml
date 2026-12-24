@@ -124,6 +124,7 @@ services:
   - "alive"
 
 openunison:
+  scopes: []
   load_from_data: true
   enable_portal: true
   additional_api_servers: []

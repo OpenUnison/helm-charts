@@ -31,6 +31,13 @@ spec:
       params:
         jwtSigningKey: "unison-saml2-rp-sig"
         sessionStoreClassName: "com.tremolosecurity.idp.providers.oidc.none.NoneBackend"
+        scopes:
+        - openid
+        - profile
+        - email
+        {{ range .Values.openunison.scopes }}
+        - "{{ . }}"
+        {{ end }}
       mappings:
         strict: true
         map:
