@@ -69,6 +69,13 @@ spec:
         sessionStoreClassName: "com.tremolosecurity.idp.providers.oidc.none.NoneBackend"
         sessionIdIdpName: k8sidp
         sessionIdTrustName: kubernetes
+        scopes:
+        - openid
+        - profile
+        - email
+        {{ range .Values.openunison.scopes }}
+        - "{{ . }}"
+        {{ end }}
       mappings:
         strict: true
         map:
